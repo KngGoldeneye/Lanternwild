@@ -222,8 +222,8 @@ export class Creature{
     if(this.mode==='faint'){ const u=Math.min(1,a/.9); sy=1-u*.35; I.rotation.z=u*u*1.35; I.position.set(0,-.05*u+ (this.meta.fly?-this.meta.bodyY*.6*this.size*u:0),0); I.scale.set(this.size,this.size*sy,this.size); return; }
     // its own way of moving: strong on the go, a hint of it while standing
     const g=this.g,k=this.sleep?0:.2+.8*mv; this.ph+=dt*(1.6+mv*5.5)*g.f; const q=this.ph; let rx=tilt,ry=0,rz=0,sx=sc;
-    up+=Math.abs(S(q))*g.h*(this.sleep?0:mv+.12*(1-mv)); rz+=S(q)*g.r*k; rx+=S(q*2)*Math.abs(g.p)*.5*k+(g.p<0?g.p:g.p*.5*mv); ry+=S(q)*g.y*k; ox+=Math.cos(q)*g.x*k*(this.meta.serp?.35:1); if(g.s>0){const z=Math.cos(q*2)*g.s*k;sy*=1-z;sx*=1+z*.55;}
-    if(!this.sleep&&this.mode==='idle'){ const c=(q*.16)%1,go=(a,b)=>c>a&&c<b?(c-a)/(b-a):-1,e=u=>u*u*(3-2*u); let u;
+    up+=Math.abs(S(q))*g.h*(this.sleep?0:mv+.12*(1-mv)); rz+=S(q)*g.r*k*(this.steady?.4:1); rx+=S(q*2)*Math.abs(g.p)*.5*k+(g.p<0?g.p:g.p*.5*mv); ry+=S(q)*g.y*k*(this.steady?.25:1); ox+=Math.cos(q)*g.x*k*(this.meta.serp?.35:1); if(g.s>0){const z=Math.cos(q*2)*g.s*k;sy*=1-z;sx*=1+z*.55;}
+    if(!this.sleep&&!this.steady&&this.mode==='idle'){ const c=(q*.16)%1,go=(a,b)=>c>a&&c<b?(c-a)/(b-a):-1,e=u=>u*u*(3-2*u); let u;
       if(g.trick==='tumble'&&mv>.3&&(u=go(.6,.85))>=0)rx+=e(u)*2*PI,up+=S(u*PI)*.5; if(g.trick==='loop'&&(u=go(.55,.85))>=0)rz+=e(u)*2*PI,up+=S(u*PI)*.35; if(g.trick==='twirl'&&(u=go(.6,.9))>=0)ry+=e(u)*2*PI; if(g.trick==='rear'&&(u=go(.6,.85))>=0)rx-=S(u*PI)*.42,up+=S(u*PI)*.12;
       if(g.trick==='flip'){const n=Math.floor(q*.16);rz+=(n%2?PI:0)+((u=go(.8,1))>=0?e(u)*PI:0);} if(g.trick==='stalk')sy*=1-.1*mv,rx+=.07*mv; if(g.trick==='sidle')ry+=1.15*mv; if(g.trick==='shiver')ox+=S(t*46)*.012*(1.2-mv); if(g.trick==='blink'&&(u=go(.7,.82))>=0){const z=Math.max(.04,Math.abs(u*2-1));sx*=z;oz+=(u-.5)*.5;} }
     const X=this.ex; if(X){rx+=X.rx||0;ry+=X.ry||0;rz+=X.rz||0;{const y=X.y||0;up+=y>0?y/Math.max(1,this.size*1.15):y;}sy*=X.sy??1;sx*=X.sx??1;}

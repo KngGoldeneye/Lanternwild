@@ -1,7 +1,7 @@
 // The long way round to morning. Each chapter ends at a beacon; its steps come first.
 // Step kinds: talk (someone tells you something), beat (win a battle), find (pick something up),
-// kinds (befriend so many kinds), type (have a glim of a Light), cups, legend. Lines are [speaker, words]; 'me' is the hero.
-const talk=(id,t,d,lines)=>({k:'talk',id,t,d,lines}),beat=(id,t,d)=>({k:'beat',id,t,d}),find=(id,x,z,look,t,d,lines)=>({k:'find',id,x,z,look,t,d,lines});
+// look (go and see), sail (cross to Evening Isle), kinds (befriend so many kinds), type (have a glim of a Light), cups, legend. Lines are [speaker, words]; 'me' is the hero.
+const talk=(id,t,d,lines,flag)=>({k:'talk',id,t,d,lines,flag}),beat=(id,t,d)=>({k:'beat',id,t,d}),find=(id,x,z,look,t,d,lines)=>({k:'find',id,x,z,look,t,d,lines});
 export const CHAPTERS=[
  {name:'A Quiet Morning',steps:[
   beat('rook1','Race Rook','Rook is waiting on the path north of the plaza'),
@@ -37,7 +37,13 @@ export const CHAPTERS=[
   talk('maren','Bring Maren the song','You have all six verses. Take them home',[['maren','Sing it to me. No, go on, nobody’s listening.'],['maren','…'],['maren','I wrote that. I was eleven. I’d forgotten that I wrote that.'],['me','Maren, who did you write it for?'],['maren','I had a glim, my first. A little thing, all dusk and big eyes. It hated evenings, because every evening I went home. So I made up a song that meant I’d be back in the morning.'],['maren','Then I grew up. I got busy. One evening I went home, and I didn’t go back.'],['me','What was its name?'],['maren','Vesper. I called it Vesper.'],['maren','Don’t go in there to beat it, love. Go in there and tell it I’m late.']]),
   beat('cass3','Cass, one last time','Cass is waiting north of the plaza, and isn’t smiling'),
   beat('h5','Clear the way to the spire','Someone in the Hollow still wears a hood'),
-  beat('rook4','Rook at the door','Rook is standing guard in front of the spire')]},
+  {k:'look',id:'spire',x:0,z:-17.4,t:'Open the spire',d:'The door in the Hollow is warm. Go and see what’s behind it',lines:[['','The door swings open by itself. Inside there are stairs, and at the top of the stairs there is a room.'],['','It’s empty. There’s a small round bed, the size of a cat’s. There’s a drawing of a girl with a lantern. And there’s one window, facing out to sea.'],['me','It isn’t here. It’s gone back to where it used to wait for her.'],['','Far out past the edge of every map, something purple is glowing on the water.']]},
+  talk('yrsa','Find a sail','Yrsa, in the snow, has cloth that isn’t afraid of the quiet',[['yrsa','Evening Isle? You can’t swim it, and you can’t fly it. There’s a wall of dusk round the place. It turns you about and sends you home, ever so politely.'],['yrsa','You’d need a boat with a light on it. And a sail that won’t go limp the moment it gets quiet. Here.'],['','She gives you three grey hoods, washed and folded.'],['yrsa','The captains left them. All three. They said they’d like them to go somewhere, for once.']]),
+  find('mast',-188,37,'mast','Find a mast','A straight fallen trunk, on the far side of Whisperwood',[['','It’s the straightest trunk in the forest. It fell the night the beacons went out, and nobody has had the heart to burn it.'],['me','You’re going to see the sea.']]),
+  talk('edda','Ask Edda for a lamp','It has to burn where nothing else will',[['edda','A lamp for a boat, going there? One won’t do. The shades will have it out before you’re halfway.'],['edda','I’ll make you three. If they get one, you’ve still got two. If they get two, row faster.'],['me','And if they get all three?'],['edda','Then come home, love, and I’ll light them again. That’s what home’s for.']]),
+  talk('bram','Build the boat','Bring everything to Skipper Bram in Tidewick',[['bram','A sail made of hoods, a mast off a dead tree, and lamps by a woman who hits things. Aye. That’ll float.'],['','It takes all afternoon. The whole of Tidewick comes down to help, and Isolde sings, so badly.'],['bram','She’s on the new jetty down the coast. I’ve called her Back By Morning.'],['bram','Steer round the shades. They don’t mean harm, but they can’t leave a light alone.']],'boat'),
+  {k:'sail',id:'isle',t:'Sail to Evening Isle',d:'Take the boat from the jetty south of Tidewick, and keep your lamps lit'},
+  beat('rook4','Rook got there first','Someone wet and out of breath is waiting on the isle')]},
  {name:'Every Morning Since',steps:[
   talk('maren','Go and see Maren','She has been up since before dawn',[['maren','It sat on my roof all night. It’s the size of a barn now, and it sat on my roof and purred.'],['maren','It asked if I was going home. I said I am home, you great lump. We watched the sun come up.'],['me','And?'],['maren','And then it asked if there’d be another one tomorrow. So I sang it the song.'],['maren','Go and have some fun, keeper. You’ve earned a few mornings.']]),
   beat('rook5','Rook, for fun','Rook wants a real battle, just east of the plaza'),
@@ -50,6 +56,6 @@ export const VERSES=['Lantern low and lantern bright,','I will only be a night.'
 export const stage=S=>S.beat?.final?7:S.beacons;
 export const key=(c,i)=>c+'.'+i;
 export function done(S,c,i,TY){ const s=CHAPTERS[c].steps[i],at=stage(S);if(c<at)return true;if(c>at)return false;
-  if(s.k==='talk')return !!S.story[key(c,i)];if(s.k==='find')return !!S.story[s.id];if(s.k==='beat')return !!S.beat[s.id];if(s.k==='kinds')return Object.values(S.dex).filter(v=>v===2).length>=s.n;if(s.k==='type')return [...S.party,...S.box].some(g=>TY(g.id).includes(s.type));if(s.k==='cups')return !!S.cups?.all;if(s.k==='legend')return S.dex[s.id]===2;return true; }
+  if(s.k==='talk')return !!S.story[key(c,i)];if(s.k==='find'||s.k==='look'||s.k==='sail')return !!S.story[s.id];if(s.k==='beat')return !!S.beat[s.id];if(s.k==='kinds')return Object.values(S.dex).filter(v=>v===2).length>=s.n;if(s.k==='type')return [...S.party,...S.box].some(g=>TY(g.id).includes(s.type));if(s.k==='cups')return !!S.cups?.all;if(s.k==='legend')return S.dex[s.id]===2;return true; }
 // the first thing still to do, or null when only the beacon (or nothing) is left
 export function current(S,TY){ const c=stage(S);const i=CHAPTERS[c].steps.findIndex((s,n)=>!done(S,c,n,TY));return i<0?null:{c,i,...CHAPTERS[c].steps[i]}; }

@@ -114,3 +114,4 @@
 @media(min-width:761px){.title .many{flex-wrap:nowrap}}
 @media(min-width:761px) and (max-width:1500px){.title .many .n .face,.title .many .j .face,.title .many .q .face,.title .many .q small{display:none}.title .many .n,.title .many .j,.title .many .q{padding-left:22px;padding-right:26px}.title .many .tbtn{min-height:80px}.title .many .q{white-space:nowrap}}
 @media(max-height:480px){.title .many .n small,.title .many .j small{display:none}.title .many .tbtn{min-height:66px!important}}
+@media(min-width:761px) and (max-width:1240px) and (min-height:481px){.toasts{left:auto;right:calc(166px + var(--sr));transform:none;width:min(340px,34vw)}}

@@ -12,6 +12,7 @@ export const BEACONS=[
  {r:0,x:14,z:64,name:'Meadow Beacon',c:'#ffd27a'},{r:1,x:-152,z:74,name:'Whisper Beacon',c:'#8ff07a'},{r:2,x:168,z:56,name:'Saltglass Beacon',c:'#6fd8ff'},
  {r:3,x:-152,z:-62,name:'Lullaby Beacon',c:'#c79bff'},{r:4,x:132,z:-52,name:'Cinder Beacon',c:'#ff8a4d'},{r:5,x:26,z:-172,name:'Crown Beacon',c:'#b5f2ff'}];
 export const SPIRE={x:0,z:-24};
+export const ISLE={x:222,z:214}; // Evening Isle, past the edge of the map
 export const ARENA={x:-64,z:146}; // the Lantern Arena
 export const PADS=[{x:-64,z:146,r:17,h:4.5},{x:0,z:132,r:30,h:4},{x:122,z:98,r:22,h:3},{x:-14,z:-128,r:17,h:12},{x:0,z:-24,r:24,h:7},...BEACONS.map((b,i)=>({x:b.x,z:b.z,r:13,h:[6,7,5,3.5,12,20][i]}))];
 export const PATHS=[
@@ -82,7 +83,7 @@ export const TRAINERS=[
  T('t14','Ice-fisher Olav',-65,-177,h(M,'long','#c8453f',S[0],'frost',{palette:['#3f5f8f','#f4f8fb','#6b4a35'],beard:true,scale:1.2}),.75,[['shardling',36],['lanterneel',37],['hailith',38]],'Nine hours at this hole. You are the first thing that’s bitten.','Back to the hole.',950,{title:'Nine hours at one hole',aura:'#bfe9ff'}),
  T('cass3','Cass Flint',-2,106,cass,.9,[['marlance',42],['solark',42],['forgeheart',43],['bearnace',43],['maelutra',44]],'I told everyone I’d be the one to go in there. Then I walked up to that door, and my legs stopped. So take my best shot, and if you can take that, go and do what I couldn’t.','Yeah. It should be you. If anyone asks, I let you win. Nobody will ask.',2200,{at:6,title:'Not smiling',aura:'#ffcf3f',prize:{fullbalm:2,sunseed:1}}),
  T('h5','Last Acolyte',34,26,hush,.85,[['nullkin',40],['umbrarch',42],['hourlorn',41],['noctreign',42]],'The captains took their hoods off. All of them. I’m the only one left, and I don’t know how to stop.','…was that all it took? Someone asking?',1500,{hush:1,at:6}),
- T('rook4','Rook',7,8,'rook',.92,'rook:42','Last one before the end. Don’t you dare go easy. I need to know you’re coming back out.','Go on, then. I’ll have buns waiting.',2500,{rival:1,at:6,gear:4,title:'One last time',prize:{fullbalm:2}}),
+ T('rook4','Rook',212,197,'rook',.92,'rook:42','I swam. Don’t ask. I got here an hour ago and I’ve been too scared to look at that gate. So, last one before the end. Don’t you dare go easy. I need to know you’re coming back out.','Go on, then. I’ll mind the boat. I’ve got buns.',2500,{rival:1,at:6,gear:4,title:'One last time',prize:{fullbalm:2}}),
  T('rook5','Rook',33,125,'rook',.95,'rook:50','No spire. No captains. No end of the world. Just you and me and a stupid amount of buns. Finally.','Again tomorrow? I’ll be stronger. I’m always going to be stronger. That’s the deal.',3000,{rival:1,at:7,gear:4,again:1,title:'Rook, at full strength',prize:{sunseed:2}}),
 ];
 export const HUSH_LOOK={...hush,gear:'hush',scale:1.62};

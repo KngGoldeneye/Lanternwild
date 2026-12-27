@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import {Sculpt,P,mats,mix} from '../core/toon.js';
 import {instanced,rng,PROPS} from './env.js';
 import {pathDist} from './terrain.js';
-import {ARENA,REGIONS,PATHS,PADS,NPCS,TRAINERS,PICKUPS,SPRINGS,STALLS,HOUSES,BEACONS,SPIRE} from '../data/world.js';
+import {ISLE,ARENA,REGIONS,PATHS,PADS,NPCS,TRAINERS,PICKUPS,SPRINGS,STALLS,HOUSES,BEACONS,SPIRE} from '../data/world.js';
 const PI=Math.PI,V=(x,y,z)=>new THREE.Vector3(x,y,z),G={glow:true};
 Object.assign(PROPS,{
  lamp(s){s.add(P.cyl(1,1.3,6),'#4a4252',[0,.12,0],[.24,.24,.24]).add(P.cyl(.7,1,6),'#3b3444',[0,1.35,0],[.09,2.5,.09]).add(P.box(),'#3b3444',[.24,2.55,0],[.55,.08,.08]).add(P.cone(6),'#2b8f86',[.5,2.42,0],[.25,.2,.25]).add(P.cyl(1,.8,6),'#d8c9a0',[.5,2.14,0],[.15,.36,.15]).add(P.cyl(1,1,6),'#3b3444',[.5,1.94,0],[.19,.07,.19]);},
@@ -20,7 +20,7 @@ Object.assign(PROPS,{
 export function decorate(T,sol,full){
   const grp=new THREE.Group(),R=rng(4242),moving=[],lamps=[]; const m3=()=>mats(.03),at=(s,x,z,ry=0,k=1,dy=0,mt)=>{const g=s.build(mt||m3());g.position.set(x,T.height(x,z)+dy,z);g.rotation.y=ry;g.scale.setScalar(k);grp.add(g);return g;};
   const keep=[...NPCS,...TRAINERS,...PICKUPS,...SPRINGS,...BEACONS,...STALLS.map(s=>({x:s[0],z:s[1]})),SPIRE];
-  const free=(x,z,r,path=3)=>pathDist(x,z)>r+path&&!sol.hit(x,z,r+.4)&&keep.every(p=>Math.hypot(p.x-x,p.z-z)>r+2.4);
+  const free=(x,z,r,path=3)=>Math.hypot(x-ISLE.x,z-ISLE.z)>45&&pathDist(x,z)>r+path&&!sol.hit(x,z,r+.4)&&keep.every(p=>Math.hypot(p.x-x,p.z-z)>r+2.4);
   const L={},put=(k,x,z,s=1,ry=0,r=0,dy=0)=>{(L[k]||(L[k]=[])).push([x,T.height(x,z)+dy,z,s,ry]);if(r)sol.add(x,z,r*s);};
   // cords of little lamps
   const cords=new Sculpt(),cord=(a,b,sag=1.1,n=9,c=['#ffd36a','#ff8f6b','#8fe3d0','#ff9ec4'])=>{let q=a.clone();for(let i=1;i<=n;i++){const u=i/n,p=a.clone().lerp(b,u);p.y-=Math.sin(u*PI)*sag;const d=p.clone().sub(q),l=d.length(),m=q.clone().add(p).multiplyScalar(.5);cords.add(P.cyl(1,1,4),'#3b3444',m.toArray(),[.022,l,.022],new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize())).toArray().slice(0,3));if(i<n)cords.add(P.low(),c[i%c.length],[p.x,p.y-.17,p.z],[.13,.17,.13],[0,0,0],G).add(P.cone(6),'#3b3444',[p.x,p.y-.01,p.z],[.09,.09,.09]);q=p;}};
@@ -51,7 +51,7 @@ export function decorate(T,sol,full){
   // ---- lanterns down every road
   for(const p of PATHS)for(let i=1,left=1,run=6;i<p.length;i++){const[a,b]=p[i-1],[c,d]=p[i],l=Math.hypot(c-a,d-b);while(run<l){const u=run/l,nx=-(d-b)/l,nz=(c-a)/l,x=a+(c-a)*u+nx*3.3*left,z=b+(d-b)*u+nz*3.3*left;run+=13;left=-left;if(T.height(x,z)<.5||T.slope(x,z)>.7||sol.hit(x,z,.6)||pathDist(x,z)<2.4||keep.some(q=>Math.hypot(q.x-x,q.z-z)<2.6))continue;const ry=Math.atan2(-nz*left*-1,nx*left*-1);put('lamp',x,z,1.05,Math.atan2(nz*left,-nx*left),.28);const k=Math.atan2(nz*left,-nx*left);lamps.push([x+Math.cos(k)*.52,T.height(x,z)+2.26,z-Math.sin(k)*.52,1.25,Math.hypot(x,z-132)<32?-1:T.region(x,z)]);}run-=l;}
   // ---- wonders of each region
-  const wild=(id,n,r,f,opt={})=>{for(let t=0;t<9000&&n;t++){const x=(R()-.5)*450,z=(R()-.5)*450;if(T.region(x,z)!==id)continue;const h=T.height(x,z);if(opt.water?(h>-.35||h<-3.5):(h<1||T.slope(x,z)>.75))continue;if(!opt.water&&(!free(x,z,r,2.5)||PADS.some(p=>Math.hypot(p.x-x,p.z-z)<p.r+r)))continue;if(id===4&&Math.hypot(x-176,z+92)<24)continue;f(x,z,h);n--;}};
+  const wild=(id,n,r,f,opt={})=>{for(let t=0;t<9000&&n;t++){const x=(R()-.5)*450,z=(R()-.5)*450;if(T.region(x,z)!==id||Math.hypot(x-ISLE.x,z-ISLE.z)<45)continue;const h=T.height(x,z);if(opt.water?(h>-.35||h<-3.5):(h<1||T.slope(x,z)>.75))continue;if(!opt.water&&(!free(x,z,r,2.5)||PADS.some(p=>Math.hypot(p.x-x,p.z-z)<p.r+r)))continue;if(id===4&&Math.hypot(x-176,z+92)<24)continue;f(x,z,h);n--;}};
   { const x=-46,z=82;for(let i=0;i<8;i++){const a=i/8*6.283,px=x+Math.cos(a)*7,pz=z+Math.sin(a)*7;if(pathDist(px,pz)>3)put('runestone',px,pz,1+(i%3)*.18,-a+PI/2,.75);} }
   wild(0,14,1,(x,z)=>put('blossom',x,z,2.1+R()*.5,R()*6,.45));
   wild(1,15,2.2,(x,z)=>put('shroom',x,z,3.4+R()*2,R()*6,.42)); wild(1,9,2.4,(x,z)=>put('giant',x,z,1.9+R()*.5,R()*6,.95));

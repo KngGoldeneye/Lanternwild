@@ -1,17 +1,18 @@
 import * as THREE from 'three';
-import {REGIONS,PADS,PATHS,BEACONS} from '../data/world.js';
+import {ISLE,REGIONS,PADS,PATHS,BEACONS} from '../data/world.js';
 export const SIZE=560,N=280,STEP=SIZE/N,HALF=SIZE/2;
 const hash=(x,y)=>{let n=Math.imul(x,374761393)+Math.imul(y,668265263)|0;n=Math.imul(n^(n>>>13),1274126177);return((n^(n>>>16))>>>0)/4294967295;};
 export function noise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return (hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v;}
 export const fbm=(x,y,o=4)=>{let s=0,a=.5;for(let i=0;i<o;i++){s+=a*noise(x,y);x=x*2.03+17;y=y*2.03+9;a*=.5;}return s;};
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
-export function weights(x,z){ const px=x+(fbm(x*.03,z*.03,2)-.375)*34,pz=z+(fbm(x*.03+50,z*.03,2)-.375)*34; const d=REGIONS.map((r,i)=>Math.hypot(px-r.a[0],pz-r.a[1])+(i===6?18:0)); const m=Math.min(...d); let s=0;const w=d.map(v=>{const e=Math.exp(-(v-m)/7);s+=e;return e;}); return {w:w.map(v=>v/s),id:d.indexOf(m)}; }
+const isle=(x,z)=>Math.hypot(x-ISLE.x,z-ISLE.z);
+export function weights(x,z){ if(isle(x,z)<50)return{w:[0,0,0,0,0,0,1],id:6}; const px=x+(fbm(x*.03,z*.03,2)-.375)*34,pz=z+(fbm(x*.03+50,z*.03,2)-.375)*34; const d=REGIONS.map((r,i)=>Math.hypot(px-r.a[0],pz-r.a[1])+(i===6?18:0)); const m=Math.min(...d); let s=0;const w=d.map(v=>{const e=Math.exp(-(v-m)/7);s+=e;return e;}); return {w:w.map(v=>v/s),id:d.indexOf(m)}; }
 export function pathDist(x,z){let m=1e9;for(const p of PATHS)for(let i=1;i<p.length;i++){const[a,b]=p[i-1],[c,d]=p[i],t=Math.max(0,Math.min(1,((x-a)*(c-a)+(z-b)*(d-b))/((c-a)**2+(d-b)**2)));m=Math.min(m,Math.hypot(x-a-t*(c-a),z-b-t*(d-b)));}return m;}
 function raw(x,z){ const {w}=weights(x,z),n=fbm(x*.022,z*.022),n2=fbm(x*.07+9,z*.07); const pd=pathDist(x+(noise(x*.1,z*.1)-.5)*5,z),keep=ss(3,17,pd); const ridge=1-Math.abs(fbm(x*.018+3,z*.018)*2-1);
   const low=[4,5,2.6,1.6,9,13,7], det=[n*6-2.5,n*9-3+n2*2,n*4-1.8,(n2-.5)*5.5-.7,n*10-3+n2*3,Math.max(0,ridge-.45)*46+n2*3,n2*3-1]; let h=0; for(let i=0;i<7;i++)h+=w[i]*(low[i]+det[i]*(.12+.88*keep));
   const vd=Math.hypot(x-176,z+92); if(vd<58){const c=Math.max(0,1-vd/58);h+=c*c*58;if(vd<11)h-=(1-vd/11)*14;}
   for(const p of PADS){const d=Math.hypot(x-p.x,z-p.z),k=1-ss(p.r*.72,p.r*1.35,d);h=h*(1-k)+p.h*k;}
-  const e=Math.pow(Math.pow(Math.abs(x),2.4)+Math.pow(Math.abs(z),2.4),1/2.4)/222+(n-.45)*.18, m=1-ss(.88,1.04,e); return -9+(h+9)*m; }
+  const e=Math.pow(Math.pow(Math.abs(x),2.4)+Math.pow(Math.abs(z),2.4),1/2.4)/222+(n-.45)*.18, m=1-ss(.88,1.04,e); const q=isle(x,z);let y=-9+(h+9)*m;if(q<44){const d=q+(noise(x*.13,z*.13)-.5)*4.5,i=d<15?6.2+(noise(x*.2,z*.2)-.5)*.5:d<25?6.2-5.5*ss(15,25,d):.7-9.7*ss(24,35,d);y=Math.max(y,i);}return y; }
 export class Terrain{
   constructor(){ const n=N+1; this.h=new Float32Array(n*n); this.r=new Uint8Array(n*n); const col=new Float32Array(n*n*3),tex=new Uint8Array(n*n*4),c=new THREE.Color(),t=new THREE.Color();
     for(let j=0;j<n;j++)for(let i=0;i<n;i++)this.h[j*n+i]=raw(i*STEP-HALF,j*STEP-HALF);
@@ -19,7 +20,7 @@ export class Terrain{
     for(let j=0;j<n;j++)for(let i=0;i<n;i++){ const k=j*n+i,x=i*STEP-HALF,z=j*STEP-HALF,h=this.h[k],{w,id}=weights(x,z); this.r[k]=id; const hx=this.h[j*n+Math.min(N,i+1)]-this.h[j*n+Math.max(0,i-1)],hz=this.h[Math.min(N,j+1)*n+i]-this.h[Math.max(0,j-1)*n+i],sl=Math.hypot(hx,hz)/(2*STEP);
       const v=fbm(x*.05,z*.05,3); c.setRGB(0,0,0); let gr=0; REGIONS.forEach((R,q)=>{t.set(R.g).lerp(new THREE.Color(R.g2),ss(.25,.65,v));c.r+=t.r*w[q];c.g+=t.g*w[q];c.b+=t.b*w[q];gr+=w[q]*[1,1,.45,.85,.12,.06,.55][q];});
       const cl=ss(.55,.95,sl);t.set(REGIONS[id].cliff);c.lerp(t,cl); const pd=pathDist(x+(noise(x*.1,z*.1)-.5)*5,z),pw=1-ss(1.5,3.3,pd+(noise(x*.6,z*.6)-.5)*1.6); if(h>.6)c.lerp(id===5?snowp:id===6?t.set('#a79bc4'):id===4?t.set('#b98d70'):dirt,pw*.85);
-      const vil=1-ss(5,9,Math.min(Math.hypot(x,z-132),Math.hypot(x-122,z-98))+(v-.4)*8); c.lerp(dirt,vil*.7); const bh=ss(1.5,.4,h); if(h<1.5)c.lerp(sand,bh*(w[3]>.5?.35:.95)); if(h<-1)c.lerp(t.set('#4f8f8c'),ss(-1,-6,h));
+      const vil=1-ss(5,9,Math.min(Math.hypot(x,z-132),Math.hypot(x-122,z-98))+(v-.4)*8); c.lerp(dirt,vil*.7); const bh=ss(1.5,.4,h); if(h<1.5)c.lerp(isle(x,z)<44?t.set('#cdb4d8'):sand,bh*(w[3]>.5?.35:.95)); if(h<-1)c.lerp(t.set('#4f8f8c'),ss(-1,-6,h));
       const vd=Math.hypot(x-176,z+92);if(vd<12)c.lerp(t.set('#ff7a1a'),ss(12,8,vd)); const br=.93+.14*noise(x*.35,z*.35);c.multiplyScalar(br); col.set([c.r,c.g,c.b],k*3);
       gr*=(1-cl)*(1-pw)*(1-vil)*(h>1.2?1:0)*ss(.22,.5,v+.12); for(const p of PADS)gr*=ss(p.r*.4,p.r*.75,Math.hypot(x-p.x,z-p.z)); t.copy(c).convertLinearToSRGB(); tex.set([t.r*255,t.g*255,t.b*255,Math.max(0,Math.min(1,gr))*255],k*4); }
     this.group=new THREE.Group(); const mat=new THREE.MeshLambertMaterial({vertexColors:true}); mat.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec3 vW;float hs(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+1.),f.x),f.y);}`).replace('#include <color_fragment>','#include <color_fragment>\nfloat q=ns(vW.xz*1.3)*.6+ns(vW.xz*4.1+vW.y*2.)*.4;diffuseColor.rgb*=.9+.2*smoothstep(.35,.65,q);');};

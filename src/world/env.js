@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {Sculpt,P,mats,mix,toonMat,glowMat} from '../core/toon.js';
-import {REGIONS,BEACONS,SPIRE,HOUSES,STALLS,SPRINGS,PADS,NPCS,TRAINERS,PICKUPS} from '../data/world.js';
+import {ISLE,REGIONS,BEACONS,SPIRE,HOUSES,STALLS,SPRINGS,PADS,NPCS,TRAINERS,PICKUPS} from '../data/world.js';
 import {SIZE,HALF,noise,fbm,pathDist} from './terrain.js';
 const PI=Math.PI;
 export const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
@@ -36,7 +36,7 @@ export class Solids{constructor(){this.m=new Map();}k(x,z){return(x>>3)+','+(z>>
   push(p,r){for(const c of this.m.get(this.k(p.x,p.z))||[]){if(c.off)continue;const dx=p.x-c.x,dz=p.z-c.z,d=Math.hypot(dx,dz),m=c.r+r;if(d<m&&d>.001){p.x+=dx/d*(m-d);p.z+=dz/d*(m-d);}}}
   hit(x,z,r){return(this.m.get(this.k(x,z))||[]).some(c=>!c.off&&Math.hypot(x-c.x,z-c.z)<c.r+r);}}
 export function scatter(T,solids){ const R=rng(77),grp=new THREE.Group(),L={}; const keep=[...NPCS,...TRAINERS,...PICKUPS,...SPRINGS,...STALLS.map(s=>({x:s[0],z:s[1]})),...HOUSES.map(h=>({x:h[0],z:h[1]}))];
-  for(let n=0;n<13000;n++){ const x=(R()-.5)*470,z=(R()-.5)*470,h=T.height(x,z);if(h<.35)continue;const id=T.region(x,z),S=SCATTER[id],tot=8;let v=R()*tot,k=null;for(const q in S){v-=S[q];if(v<0){k=q;break;}}if(!k)continue;
+  for(let n=0;n<13000;n++){ const x=(R()-.5)*470,z=(R()-.5)*470,h=T.height(x,z);if(h<.35||Math.hypot(x-ISLE.x,z-ISLE.z)<45)continue;const id=T.region(x,z),S=SCATTER[id],tot=8;let v=R()*tot,k=null;for(const q in S){v-=S[q];if(v<0){k=q;break;}}if(!k)continue;
     const big=!['flower','reed','shell','bush'].includes(k); if(h<1&&!['reed','shell','willow','palm','rock'].includes(k))continue; if(T.slope(x,z)>(big?.7:.5))continue; if(pathDist(x,z)<(big?4.2:2.6))continue; if(big&&k!=='rock'&&fbm(x*.03+7,z*.03,2)<.33)continue;
     let ok=true;for(const p of PADS)if(Math.hypot(x-p.x,z-p.z)<p.r*(big?1.02:.55)){ok=false;break;} if(!ok)continue; for(const p of keep)if(Math.hypot(x-p.x,z-p.z)<4){ok=false;break;} if(!ok||Math.hypot(x-176,z+92)<14)continue;
     const s=(k==='giant'?.95:.85)+R()*.55; if(COL[k]&&solids.hit(x,z,COL[k]*s+.8))continue; const cell=id+'|'+k+'|'+(Math.floor((x+280)/95))+'|'+(Math.floor((z+280)/95)); (L[cell]||(L[cell]=[])).push([x,h-.08,z,s,R()*6.28]); if(COL[k])solids.add(x,z,COL[k]*s); }
