@@ -2,10 +2,10 @@
 import * as THREE from 'three'; import {Sculpt,P,mats,mix} from '../core/toon.js'; import {add,soft,floor,air,pillar,NOISE} from './stages.js'; import {play,cry} from '../core/audio.js'; import {el} from '../ui/dom.js'; import {cracks} from './spectacle.js'; import {haloSprite} from '../world/furniture.js';
 const PI=Math.PI,TAU=PI*2,G={glow:true},gold='#e9b44c',V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=u=>u*u*(3-2*u),out=u=>1-Math.pow(1-u,3),R=(a,b)=>a+Math.random()*(b-a),mx=(a,b,u)=>a+(b-a)*u;
 export const LIGHTS=['#ffd27a','#8ff07a','#6fd8ff','#c79bff','#ff8a4d','#b5f2ff'];
-const words=(a,b,c,ms=2300)=>{const n=el(`<div class="phase" style="--c:${c}"><h2>${a}</h2><p>${b}</p></div>`);setTimeout(()=>n.classList.add('out'),ms);setTimeout(()=>n.remove(),ms+700);return n;};
-const cam=(bs,p,l,snap)=>{const po=bs.cam.aspect<.8;bs.shot='act';bs.ev??={p:V(),l:V()};bs.ev.l.copy(l);bs.ev.p.copy(p);if(po){bs.ev.p.sub(l).multiplyScalar(1.45).add(l);}{const q=bs.ev.p,d=Math.hypot(q.x,q.z);q.y=Math.max(q.y,.7+Math.max(0,d-6)*(po?.34:.12));}if(snap){bs.camP.copy(bs.ev.p);bs.camL.copy(bs.ev.l);}};
-const wide=bs=>{bs.shot='wide';bs.ev=null;};
-const quake=(bs,k)=>{bs.shake=Math.max(bs.shake,k);};
+export const words=(a,b,c,ms=2300)=>{const n=el(`<div class="phase" style="--c:${c}"><h2>${a}</h2><p>${b}</p></div>`);setTimeout(()=>n.classList.add('out'),ms);setTimeout(()=>n.remove(),ms+700);return n;};
+export const cam=(bs,p,l,snap)=>{const po=bs.cam.aspect<.8;bs.shot='act';bs.ev??={p:V(),l:V()};bs.ev.l.copy(l);bs.ev.p.copy(p);if(po){bs.ev.p.sub(l).multiplyScalar(1.45).add(l);}{const q=bs.ev.p,d=Math.hypot(q.x,q.z);q.y=Math.max(q.y,.7+Math.max(0,d-6)*(po?.34:.12));}if(snap){bs.camP.copy(bs.ev.p);bs.camL.copy(bs.ev.l);}};
+export const wide=bs=>{bs.shot='wide';bs.ev=null;};
+export const quake=(bs,k)=>{bs.shake=Math.max(bs.shake,k);};
 // ---------- the sky, painted on the inside of everything. dir is where the dark sun hangs
 function heavens(bs,dir,kind){
   const u={t:{value:0},h:{value:0},dawn:{value:0},eye:{value:0},look:{value:new THREE.Vector2()},c:{value:dir.clone().normalize()},kd:{value:kind},boom:{value:0}};
@@ -25,8 +25,8 @@ void main(){vec3 r=normalize(w),X=normalize(cross(vec3(0.,1.,0.),c)),Y=cross(c,X
 // a floor of cloud far below
 function clouds(bs,S,y,a,b){ const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,fog:false,uniforms:{t:S.u.t,h:S.u.h,dawn:S.u.dawn,a:{value:new THREE.Color(a)},b:{value:new THREE.Color(b)}},vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'varying vec3 w;uniform float t,h,dawn;uniform vec3 a,b;'+NOISE.replace(/float h\(/,'float hs(').replace(/([^a-z])h\(i/g,'$1hs(i')+`void main(){float r=length(w.xz),q=atan(w.z,w.x)+t*.03+h*18./(r+14.);vec2 p=vec2(cos(q),sin(q))*r*.05;float m=n(p+t*.03)*.55+n(p*2.7-t*.05)*.3+n(p*6.)*.15;vec3 k=mix(a,b,smoothstep(.3,.75,m));k=mix(k,k*.32+vec3(.05,.0,.1),h*.8);k=mix(k,mix(vec3(.95,.62,.5),vec3(1.,.93,.84),smoothstep(.3,.7,m)),dawn);k+=vec3(1.,.4,.7)*smoothstep(.7,.8,m)*h*(1.-dawn)*.5;gl_FragColor=vec4(k,(1.-smoothstep(70.,190.,r))*smoothstep(.12,.4,m+.12));}`}),o=new THREE.Mesh(new THREE.CircleGeometry(200,48),m);o.rotation.x=-PI/2;o.position.y=y;o.renderOrder=-5;bs.stage.add(o);return o; }
 // many of the same piece, moved by hand every frame
-const swarm=(bs,s,n,o=.05)=>{const g=s.build(mats(o)),ms=[];g.traverse(m=>{if(m.isMesh){const q=new THREE.InstancedMesh(m.geometry,m.material,n);q.frustumCulled=false;bs.stage.add(q);ms.push(q);}});return{n,set(i,M){for(const q of ms)q.setMatrixAt(i,M);},done(){for(const q of ms)q.instanceMatrix.needsUpdate=true;},show(v){for(const q of ms)q.visible=v;}};};
-const beam=(bs,a,b,c,w,dur,o=.8)=>bs.piece(new THREE.CylinderGeometry(1,1,1,12,1,true),bs.glowM(c,o),dur,(u,m)=>{const d=V().subVectors(b,a),L=d.length();m.position.lerpVectors(a,b,.5);m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());const k=Math.sin(cl(u*6)*PI/2)*Math.sin(cl((1-u)*5)*PI/2)*(1+Math.sin(u*90)*.08);m.scale.set(w*k+.001,L,w*k+.001);});
+export const swarm=(bs,s,n,o=.05)=>{const g=s.build(mats(o)),ms=[];g.traverse(m=>{if(m.isMesh){const q=new THREE.InstancedMesh(m.geometry,m.material,n);q.frustumCulled=false;bs.stage.add(q);ms.push(q);}});return{n,set(i,M){for(const q of ms)q.setMatrixAt(i,M);},done(){for(const q of ms)q.instanceMatrix.needsUpdate=true;},show(v){for(const q of ms)q.visible=v;}};};
+export const beam=(bs,a,b,c,w,dur,o=.8)=>bs.piece(new THREE.CylinderGeometry(1,1,1,12,1,true),bs.glowM(c,o),dur,(u,m)=>{const d=V().subVectors(b,a),L=d.length();m.position.lerpVectors(a,b,.5);m.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());const k=Math.sin(cl(u*6)*PI/2)*Math.sin(cl((1-u)*5)*PI/2)*(1+Math.sin(u*90)*.08);m.scale.set(w*k+.001,L,w*k+.001);});
 const flare=(bs,c,k=1)=>{bs.flash(c,.45*k);bs.kick=Math.max(bs.kick,k);quake(bs,.45*k);};
 
 // ================= The Hush: the quiet that swallowed the island, at its full height
