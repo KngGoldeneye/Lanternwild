@@ -93,15 +93,15 @@ export class Battle{
     if(m.pow){
       const hits=m.hits?irnd(...m.hits):1, eff=effectiveness(m.type,SPECIES[this.glim(o).id].types); let total=0,n=0;
       for(let i=0;i<hits&&this.glim(o).hp>0;i++){ const crit=!!x.flare||this.chance(.06+(m.crit||0)+(this.trait(s)==='keen'?.08:0));
-        let d=this.estimate(s,x.id); if(m.hits) d/=(m.hits[0]+m.hits[1])/2; d*=s?1-.55*skill:1+.3*skill; if(x.flare)d*=1.35; if(this.ease)d*=s?this.ease.foe:this.ease.me; d=Math.max(1,Math.round(d*(crit?1.5:1)*(.9+this.rng()*.2)));
-        const tg=this.glim(o); d=Math.min(d,tg.hp); tg.hp-=d; total+=d;n++; ev.push({t:'hit',s:o,d,crit,eff,hp:tg.hp,m,braced:this.act(o).brace,skill,multi:hits>1}); }
+        let d=this.estimate(s,x.id); if(m.hits) d/=(m.hits[0]+m.hits[1])/2; if(typeof skill==='object')d*=(1+.3*skill.strike)*(1-.55*skill.guard);else d*=s?1-.55*skill:1+.3*skill; if(x.flare)d*=1.35; if(this.ease)d*=s?this.ease.foe:this.ease.me; d=Math.max(1,Math.round(d*(crit?1.5:1)*(.9+this.rng()*.2)));
+        const tg=this.glim(o); d=Math.min(d,tg.hp); tg.hp-=d; total+=d;n++; ev.push({t:'hit',s:o,d,crit,eff,hp:tg.hp,m,braced:this.act(o).brace,skill:typeof skill==='object'?(s?skill.guard:skill.strike):skill,multi:hits>1}); }
       if(m.hits) ev.push({t:'say',m:`Struck ${n} time${n>1?'s':''}!`});
       if(eff>1.1&&this.act(o).glow>0&&this.glim(o).hp>0){this.act(o).glow--;ev.push({t:'dazzle',s:o,v:this.act(o).glow});}
       if(m.drain) this.heal(s,Math.max(1,Math.round(total*m.drain)),ev);
       if(m.recoil){const r=Math.min(g.hp-1,Math.round(total*m.recoil)); if(r>0){g.hp-=r;ev.push({t:'chip',s,d:r,hp:g.hp,why:'is hurt by its own charge.'});}}
       if(m.cat==='might'&&this.trait(o)==='thorny'){const r=Math.min(g.hp,Math.max(1,Math.round(stat(g,'hp')/14)));g.hp-=r;ev.push({t:'chip',s,d:r,hp:g.hp,why:'is pricked by thorns.'});}
     }
-    if(s===1&&m.pow&&skill>.95&&this.glim(o).hp>0){this.act(o).glow=clamp(this.act(o).glow+1,0,MAX_GLOW);ev.push({t:'glow',s:o,v:this.act(o).glow});} // a clean block feeds your lamp
+    if((typeof skill==='object'?skill.guard>.95:s===1&&skill>.95)&&m.pow&&this.glim(o).hp>0){this.act(o).glow=clamp(this.act(o).glow+1,0,MAX_GLOW);ev.push({t:'glow',s:o,v:this.act(o).glow});} // a clean block feeds your lamp
     if(x.flare) this.flareUp(s,m.type,ev);
     if(m.self) for(const k in m.self) this.stage(s,k,m.self[k],ev);
     if(m.cleanse&&g.status){g.status=null;ev.push({t:'cure',s,g});}

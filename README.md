@@ -10,6 +10,7 @@ An original 3D creature-catching adventure for the browser. The Hush has put out
 - The Lantern Arena, with ground, undersea and sky cups matched to your team
 - Ambrose Pall, the Snuffer, who puts lanterns out, and his labyrinth to escape from
 - Seven sealed places, each with its own rules: glowworms, root puzzles, bells, sinking pads, fire vents, sliding ice and mirrors
+- A gym where real players meet, chat and battle, with regulars (bots, always labelled) to fill in when it is quiet
 - Badges and three-step achievements
 - Six wardens, a rival, a final boss, and more after the ending
 - Female or male hero, eight outfits, hair, skin and colour options
@@ -34,6 +35,10 @@ In the repository, open Settings, then Pages, and set Source to "GitHub Actions"
 
 `src/data` holds the game content, `src/battle/logic.js` the rules, `src/battle/scene.js` the battle visuals, `src/world` the island, `src/models` the characters and creatures, and `src/main.js` the game itself.
 
+## Playing online
+
+Only the gym is online, and only if you choose to go online there. It uses [PeerJS](https://peerjs.com) (MIT): the free public PeerJS service introduces players, then their browsers talk to each other directly over WebRTC, so players' IP addresses can be visible to each other. There is no account and no game server, and chat isn't stored. Messages are filtered for rude words, links and phone numbers, and anyone can be muted. The filter isn't perfect.
+
 ## License
 
-[MIT](LICENSE). The game bundles [three.js](https://threejs.org) (MIT) and the Caprasimo and Figtree fonts (SIL Open Font License).
+[MIT](LICENSE). The game bundles [three.js](https://threejs.org) (MIT), [PeerJS](https://peerjs.com) (MIT) and the Caprasimo and Figtree fonts (SIL Open Font License).

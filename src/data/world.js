@@ -13,6 +13,7 @@ export const BEACONS=[
  {r:3,x:-152,z:-62,name:'Lullaby Beacon',c:'#c79bff'},{r:4,x:132,z:-52,name:'Cinder Beacon',c:'#ff8a4d'},{r:5,x:26,z:-172,name:'Crown Beacon',c:'#b5f2ff'}];
 export const SPIRE={x:0,z:-24};
 export const ISLE={x:222,z:214}; // Evening Isle, past the edge of the map
+export const HALL={x:-13,z:107,r:1.05}; // the gym
 export const ARENA={x:-64,z:146}; // the Lantern Arena
 export const PADS=[{x:-64,z:146,r:17,h:4.5},{x:0,z:132,r:30,h:4},{x:122,z:98,r:22,h:3},{x:-14,z:-128,r:17,h:12},{x:0,z:-24,r:24,h:7},...BEACONS.map((b,i)=>({x:b.x,z:b.z,r:13,h:[6,7,5,3.5,12,20][i]}))];
 export const PATHS=[
