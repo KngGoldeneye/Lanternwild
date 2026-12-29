@@ -21,3 +21,4 @@
 .tags{z-index:0}.dhud,.gymui{z-index:1}
 @media(max-width:760px){.gymui{bottom:auto;top:calc(112px + var(--st));width:min(290px,74vw)}.gl{height:104px}}
 @media(max-height:480px){.gymui{bottom:auto;top:calc(96px + var(--st));width:min(290px,40vw)}.gl{height:64px}}
+@media(min-width:761px){.dhud .act{bottom:calc(26px + var(--sb))!important;top:auto!important}}

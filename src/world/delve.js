@@ -18,6 +18,18 @@ export const MODEL={
  crystal:c=>s=>s.add(P.gem(),c,[0,1,0],[.26,.5,.26],[0,0,0],G).add(P.gem(),'#ffffff',[0,1,0],[.12,.56,.12],[0,0,0],G),
  worm:c=>s=>{for(let i=0;i<4;i++)s.add(P.ball(),i?c:'#fffbe0',[0,.7+Math.sin(i)*.05,-i*.13],.12-.018*i,[0,0,0],G);s.two(P.drop(),'#eaffd0',[.13,.78,-.12],[.05,.24,.02],[0,0,-1],G);},
 };
+// little things for the edges of a room: (sculpt, x, z, random, glow colour)
+const tri=(fn)=>(s,x,z,r,g)=>{for(let i=0;i<4;i++){const a=i*2.1+r*9,q=.08+h2(i,r*50)*.3;fn(s,x+Math.cos(a)*q,z+Math.sin(a)*q,h2(r*90,i),g,i);}};
+export const DECO={
+ moss:tri((s,x,z,r,g,i)=>i%2?s.add(P.cyl(.6,1,6),'#efe6cf',[x,.12+r*.12,z],[.05,.26+r*.2,.05]).add(P.half(),g,[x,.24+r*.22,z],[.15+r*.08,.11,.15+r*.08],[0,0,0],G):s.add(P.low(),'#5f8f45',[x,.07,z],[.26,.13,.22])),
+ root:tri((s,x,z,r,g,i)=>s.add(P.tor(.16,2.6),'#6b4a35',[x,.02,z],[.3+r*.2,.3+r*.25,.3],[0,r*6,.3]).add(P.drop(),i?'#7fae5a':g,[x+.1,.2,z],[.07,.24,.03],[.2,r*6,.4],i?undefined:G)),
+ shell:tri((s,x,z,r,g,i)=>i%2?s.add(P.cap(1),['#ff9d8a','#ffc6e0'][i>>1],[x,.24,z],[.05,.22+r*.1,.05],[.2,0,(r-.5)*.8]).add(P.cap(1),['#ff9d8a','#ffc6e0'][i>>1],[x+.09,.3,z],[.035,.13,.035],[0,0,-.7]):s.add(P.cone(8),'#fff0e0',[x,.09,z],[.13,.2,.1],[1.1,r*6,0]).add(P.ball(),g,[x+.16,.07,z],.05,[0,0,0],G)),
+ reed:tri((s,x,z,r,g,i)=>s.add(P.stem(),'#8a9a4a',[x,.4+r*.2,z],[.02,.34+r*.16,.02],[0,0,(r-.5)*.4]).add(i%2?P.cap(1):P.bit(),i%2?'#7a4a2a':g,[x-(r-.5)*.35,.86+r*.42,z],i%2?[.045,.08,.045]:.05,[0,0,0],i%2?undefined:G)),
+ coal:tri((s,x,z,r,g,i)=>s.add(P.rock(),i%3?'#3a2f36':g,[x,.09,z],[.14+r*.1,.12+r*.08,.14+r*.08],[r*5,r*3,0],i%3?undefined:G)),
+ snow:tri((s,x,z,r,g,i)=>i%2?s.add(P.gem(),g,[x,.2+r*.1,z],[.08,.3+r*.2,.08],[(r-.5)*.8,0,(.5-r)*.8],{to:'#ffffff'}):s.add(P.low(),'#ffffff',[x,.05,z],[.34,.13,.28])),
+ gear:tri((s,x,z,r,g,i)=>{if(i>2)return;const k=.18+r*.2;s.add(P.tor(.2),i?'#8a7ab8':gold,[x,.12+i*.05,z],k,[PI/2-.5*r,0,r*3]);for(let j=0;j<6;j++){const a=j/6*TAU;s.add(P.box(),i?'#8a7ab8':gold,[x+Math.cos(a)*k*1.2,.12+i*.05,z+Math.sin(a)*k*1.2],[.08,.05,.08],[0,-a,0]);}}),
+ bone:tri((s,x,z,r,g,i)=>i===0?s.add(P.cyl(1,.8,6),'#565068',[x,.13,z],[.13,.24,.13],[0,0,1.3*r]).add(P.cone(6),'#2b2436',[x+.18*r,.2,z],[.18,.13,.18],[0,0,1.3*r]):s.add(P.rock(),'#5d5b78',[x,.07,z],[.13+r*.1,.1,.12],[r,r*4,0])),
+};
 export const model=(fn,w=.02)=>{const s=new Sculpt();fn(s);return s.build(mats(w));};
 export class Delve{
   constructor(aspect){ this.scene=new THREE.Scene();this.scene.background=new THREE.Color('#111');this.scene.fog=new THREE.Fog('#111',12,40);this.cam=new THREE.PerspectiveCamera(40,aspect,.1,120);this.hemi=new THREE.HemisphereLight('#fff','#445',.7);this.sun=new THREE.DirectionalLight('#dfe6ff',.5);this.sun.position.set(-4,10,6);this.lamp=new THREE.PointLight('#ffd2a0',12,13,1);this.scene.add(this.hemi,this.sun,this.lamp);this.fx=new Particles(this.scene,700);this.pos=V();this.vel=V();this.camP=V();this.things=[];this.t=0;this.world=new THREE.Group();this.scene.add(this.world);this.power=1;
@@ -33,6 +45,8 @@ export class Delve{
       s.add(P.box(),th.top,[0,h+.02,0],[T*1.03,.2,T*1.03]);for(let i=0;i<4;i++){const a=i*1.7+k,r=.6+h2(i,k)*.4;s.add(P.rock(),mix(th.top,i%2?th.wall:'#ffffff',.1),[Math.cos(a)*r,h+.12,Math.sin(a)*r],[.1+h2(k,i)*.16,.09+h2(i,k+2)*.08,.1+h2(i+4,k)*.16],[i,a,0]);}return s.geo();};
     walls.forEach((l,k)=>{if(!l.length)return;const g=block(k);for(const mat of[m.toon,m.outline]){const I=new THREE.InstancedMesh(g,mat,l.length);l.forEach(([x,y],i)=>{D.position.set(x*T,-h2(y,x)*.12,y*T);D.rotation.set(0,Math.floor(h2(x+3,y)*4)*PI/2,0);D.scale.setScalar(1);D.updateMatrix();I.setMatrixAt(i,D.matrix);});I.frustumCulled=false;this.world.add(I);}});
     const f=new Sculpt();f.add(P.box(),'#ffffff',[0,-.12,0],[T*.985,.24,T*.985]);const F=new THREE.InstancedMesh(f.geo(),toonMat(),Math.max(1,floor.length)),c=new THREE.Color();floor.forEach(([x,y,k],i)=>{D.position.set(x*T,-h2(x,y+9)*.05,y*T);D.rotation.set(0,0,0);D.scale.setScalar(1);D.updateMatrix();F.setMatrixAt(i,D.matrix);c.set(k==='i'?th.ice:(x+y)%2?th.floor:th.floor2).offsetHSL(0,0,(h2(x,y)-.5)*(k==='i'?.03:.06));F.setColorAt(i,c);});F.frustumCulled=false;this.world.add(F);
+    // what has grown, fallen or been left along the walls
+    if(th.deco){const s=new Sculpt(),gl=th.glow,K=DECO[th.deco];for(const[x,y,k]of floor){if(k!=='.'||h2(x+7,y+3)>.42)continue;const w=[[0,-1],[1,0],[-1,0]].filter(([a,b])=>this.at(x+a,y+b)==='#')[0];if(!w)continue;const px=x*T+w[0]*T*.36+(w[0]?0:(h2(x,y)-.5)*1.4),pz=y*T+w[1]*T*.36+(w[1]?0:(h2(y,x)-.5)*1.4);K(s,px,pz,h2(x*3,y*5),gl);}const g=s.build(mats(.016));g.traverse(o=>{o.castShadow=false;});this.world.add(g);}
     if(th.pit){const W=this.g[0].length*T,H=this.g.length*T,p=new THREE.Mesh(new THREE.PlaneGeometry(W,H),new THREE.MeshBasicMaterial({color:th.pit}));p.rotation.x=-PI/2;p.position.set(W/2-T/2,-.55,H/2-T/2);this.world.add(p);for(const[x,y]of pads){const o=model(s=>{s.add(P.cyl(1,.9,12),th.pad,[0,-.1,0],[T*.47,.2,T*.47]).add(P.tor(.07),mix(th.pad,'#ffffff',.35),[0,0,0],T*.42,[PI/2,0,0]);if(h2(x,y)>.6)s.add(P.gem(),'#ffb0d8',[.6,.12,.4],[.14,.2,.14]);},.02);o.position.set(x*T,0,y*T);this.world.add(o);this.pads.set(x+','+y,{o,s:0,t:0});}} }
   // ---- things
   add(q){ q={r:1.5,...q};q.x??=q.tx*T;q.z??=q.ty*T;if(q.make){q.obj=model(q.make,q.w);}if(q.obj){q.obj.position.set(q.x,q.y||0,q.z);if(q.ry)q.obj.rotation.y=q.ry;this.scene.add(q.obj);}if(q.solid)this.shut.add(q.tx+','+q.ty);this.things.push(q);return q; }
