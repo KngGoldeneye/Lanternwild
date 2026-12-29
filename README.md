@@ -3,7 +3,7 @@
 An original 3D creature-catching adventure for the browser. The Hush has put out the six beacons of Orrowmere. Design a keeper, choose a starter, befriend the island's glims and bring the morning back.
 
 - One open island with seven regions, a day and night cycle, towns, shops, hidden items and side quests
-- 49 original glims, each with its own signature attack and way of moving, plus evolutions, traits, tempers and rare gilded colours, up to level 60
+- 73 original glims, each with its own signature attack and way of moving, plus evolutions, traits, tempers and rare gilded colours, up to level 75
 - Turn-based battles built on Glow, with hands-on strikes, blocks, lantern throws and a Flare special
 - Travel powers for every glim: fly, surf, blink, double jump or dash
 - A house in the plaza to furnish and upgrade
@@ -30,3 +30,7 @@ In the repository, open Settings, then Pages, and set Source to "GitHub Actions"
 ## Layout
 
 `src/data` holds the game content, `src/battle/logic.js` the rules, `src/battle/scene.js` the battle visuals, `src/world` the island, `src/models` the characters and creatures, and `src/main.js` the game itself.
+
+## License
+
+[MIT](LICENSE). The game bundles [three.js](https://threejs.org) (MIT) and the Caprasimo and Figtree fonts (SIL Open Font License).

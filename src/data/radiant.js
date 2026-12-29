@@ -1,0 +1,28 @@
+// One more step for everyone. A glim that has seen enough mornings starts to give the light back.
+// id, name, grows from, at level, types (or none), what changes, what people say
+export const RADIANT=[
+ ['orchardeon','Orchardeon','verdauroch',48,null,{main:'#dcd9a0',accent:'#3fae5a',flower:'#ff9ecb',size:1.62,crown:true},'Where it lies down for the winter, there is a wood by spring.'],
+ ['tempestral','Tempestral','maelutra',48,null,{main:'#263a80',accent:'#ffe14d',scarf:'#ff5a7a',size:1.6,bulk:1.1},'Weather used to happen to it. Now it is the other way round.'],
+ ['solhenge','Solhenge','henjarl',48,null,{main:'#4f4152',belly:'#c9b8d9',accent:'#9fd0e0',size:1.66},'The longest day of the year waits until it has nodded.'],
+ ['auroriole','Auroriole','solark',36,['dawn','ember'],{main:'#ff9a4a',belly:'#fff0c0',accent:'#ff3f6a',size:1.32},'Farmers get up when it sings. So does the sun, apparently.'],
+ ['florarch','Florarch','bramblewing',36,null,{main:'#6fbf5a',accent:'#ff4f9a',wings:'#ffb0e0',crown:true,size:1.24},'Bees from three valleys come to ask its advice.'],
+ ['beaconger','Beaconger','lanterneel',38,null,{main:'#1f6fa8',accent:'#fff07a',whiskers:true,size:1.4},'Ships steer by it, and it has never once moved to be funny. Once.'],
+ ['thistlehare','Thistlehare','dandebun',20,null,{main:'#e8c25a',accent:'#6a9f4a',scarf:'#b98ce6',size:.95,crown:false},'Kicks first, blossoms later.',1],
+ ['galehare','Galehare','thistlehare',38,null,{main:'#fff0b0',belly:'#ffffff',accent:'#5fc07a',back:'garden',flower:'#ffd34d',scarf:'#7a5fd0',size:1.34},'It sheds one seed a year. There are meadows older than the kingdom that started that way.'],
+ ['mycelord','Mycelord','toadstoic',40,null,{main:'#d9c0ea',accent:'#8a2fb0',dark:'#2f1f3f',size:1.46,crown:true},'Everything under the forest floor is, in a way, one of its thoughts.'],
+ ['nocturnix','Nocturnix','noctreign',42,null,{main:'#2a2160',belly:'#e0d0ff',accent:'#ffd97a',crown:true,size:1.42},'Holds court at midnight. The stars attend, dressed for it.'],
+ ['fatespinner','Fatespinner','loomatron',42,null,{main:'#3f2a5e',accent:'#7affd0',size:1.36},'It already knows how this ends, and has made you a scarf.'],
+ ['leviathrone','Leviathrone','bastillobster',44,null,{main:'#a83a4a',belly:'#ffe0b0',accent:'#5fd0c0',crown:true,size:1.52},'A castle with opinions. The tide goes round.'],
+ ['paladeep','Paladeep','marlance',43,null,{main:'#234fb0',belly:'#f2f8ff',accent:'#ffd75e',crown:true,size:1.5},'Has sworn to protect the sea. The sea is a little embarrassed.'],
+ ['cathedrelle','Cathedrelle','medusolace',44,null,{main:'#ffa0d0',accent:'#8ff5ff',size:1.52},'Light comes through it in colours nobody has names for.'],
+ ['fenmonarch','Fenmonarch','boghemoth',46,null,{main:'#3a5f52',belly:'#d0e0a0',accent:'#b57aff',crown:true,size:1.68},'The marsh rises when it rises. It is considerate about this.'],
+ ['rosarchon','Rosarchon','briaraconda',46,null,{main:'#1f5f4a',accent:'#ff3f7a',size:1.58},'Every thorn remembers a name. Yours, if you’ve been kind.'],
+ ['eternorn','Eternorn','hourlorn',45,null,{main:'#2f2560',accent:'#ffb03a',crown:true,size:1.5},'Turns itself over once an age. Nobody has seen it do it twice.'],
+ ['volcanursa','Volcanursa','bearnace',48,null,{main:'#5f1f22',belly:'#ffd07a',accent:'#ff4f14',size:1.66},'Hibernates in volcanoes. The volcanoes find it a bit much.'],
+ ['titanvil','Titanvil','forgeheart',48,null,{main:'#2f2f42',belly:'#8a84a0',accent:'#ffb02a',crown:true,size:1.68},'Forged itself. Several times. It keeps finding improvements.'],
+ ['pyrempress','Pyrempress','pyralume',46,null,{main:'#ffe9c9',accent:'#ff2f5a',wings:'#ffb03a',size:1.48},'Candles lean towards it as it passes.'],
+ ['borealces','Borealces','aurorelk',50,null,{main:'#c9e8f8',accent:'#6affc0',flower:'#ffffff',size:1.7},'The northern lights are only its antlers, going by behind the hills.'],
+ ['glaciarch','Glaciarch','hailith',50,null,{main:'#5fb4e0',belly:'#f0fbff',accent:'#2f7ae0',crown:true,size:1.66},'One kilometre a year. Nobody has asked where to.'],
+ ['polarwyrm','Polarwyrm','rimewyrm',50,null,{main:'#ffffff',belly:'#d9ecff',accent:'#3f6aff',thorns:true,size:1.66},'Winter is what happens when it breathes out.'],
+ ['nihilarch','Nihilarch','umbrarch',52,null,{main:'#0f0c1c',belly:'#5a4f8a',accent:'#b0f4ff',crown:true,size:1.62},'It gave every name back. This is what was left, and it was enough.'],
+];

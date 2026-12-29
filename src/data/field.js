@@ -4,6 +4,7 @@ export const ABIL={
  blink:{name:'Blink',use:'Vanish and reappear ahead, even across gaps'}, leap:{name:'Double jump',use:'Press Jump again in mid-air'}, dash:{name:'Dash',use:'Charge forward in a burst'},
 };
 const L={fly:'larklet solark gloamlet noctreign bramblewing sootmoth pyralume solenne vesperoth rimewyrm',surf:'skiffle squallow maelutra pollywisp lanterneel finnow marlance jellume medusolace bogglet boghemoth pinchpot bastillobster',blink:'sandglum hourlorn nullkin umbrarch spindlet loomatron capling toadstoic',leap:'fernip bramblam verdauroch dandebun fawnfrost aurorelk thimbug shardling hailith',dash:'nubmole dolmole henjarl kilncub bearnace smeltle forgeheart slitherose briaraconda'};
-export const FIELD={}; for(const k in L)for(const id of L[k].split(' '))FIELD[id]=k;
+import {RADIANT} from './radiant.js';
+export const FIELD={}; for(const k in L)for(const id of L[k].split(' '))FIELD[id]=k; for(const[id,,from]of RADIANT)FIELD[id]=FIELD[from];
 // strength by growth stage: young, grown, final
 export const POWER={fly:[1.5,2.6,4],surf:[9,12,15],blink:[7,10,14],leap:[1,1,2],dash:[21,25,30]};

@@ -49,7 +49,31 @@ rimewyrm|Late for the Blizzard|frost|s|chill|glide|cloud|spiral|It was rushing s
 nullkin|Borrowed Light|shade|s|drain|blink|orb|fan|It only wants to remember what it felt like.|Flickers out and reappears a step ahead|1.2 .02 .06 .06 .05 .05 0|blink|burst
 umbrarch|Every Name It Swallowed|shade|m|dread|blink|sword|orbit|It says them all, very quietly.|Glides upright without moving its feet|.35 .06 .02 .1 .04 .04 0|none|steady
 vesperoth|The Last Evening|shade|s|dread|coil|moon|giant|The sun goes down on you personally.|Pours itself along like nightfall|.4 .14 .08 .08 .2 .34 0|none|surge
-solenne|Every Morning Since|dawn|s|heal|hover|sun|column|All of them. Every single one.|Canters on the air just above the ground|.8 .26 .02 .12 .02 0 .02|none|steady`;
+solenne|Every Morning Since|dawn|s|heal|hover|sun|column|All of them. Every single one.|Canters on the air just above the ground|.8 .26 .02 .12 .02 0 .02|none|steady
+orchardeon|A Wood By Spring|bloom|m|heal|stomp|leaf|spiral|Stands still for one second. Forty years happen.|Strolls, leaving a line of saplings behind it|.5 .03 .08 .04 .02 .05 .035|none|steady
+tempestral|The Sky, Personally|storm|s|jolt|dive|cloud|orbit|Picks up the weather and throws it.|Strides along on thunderheads only it can see|.65 .08 .1 .06 .16 .08 .03|twirl|surge
+solhenge|Midsummer Verdict|stone|m|def+|rear|slab|column|Every shadow on the island points at you.|Walks as slowly as a sundial, and as surely|.38 .06 .05 .07 0 .03 .06|none|creep
+auroriole|Daybreak, All At Once|dawn|s|scorch|dive|sun|rain|No warning. No clouds. Morning.|Bounds from sunbeam to sunbeam|1.1 .16 .05 .08 .1 0 .04|twirl|hops
+florarch|The Whole Garden|bloom|s|drowse|glide|petal|crown|Every flower that ever liked it, arriving at the same moment.|Waltzes sideways on a breeze of its own|.7 .18 .12 .03 .24 .28 0|twirl|surge
+beaconger|Safe Harbour|tide|s|jolt|coil|bubble|column|A light, a long way off, getting closer very fast.|Winds along as if following a shoreline|.8 .12 .07 .12 .15 .3 0|none|steady
+thistlehare|Prickle Kick|bloom|m|spd+|hop|seed|line|Two feet, forty prickles.|Zigzags with its ears pinned back|1.7 .3 .06 .12 .1 0 .1|none|zig
+galehare|Every Wish At Once|storm|s|spd+|leap|seed|orbit|Somebody made a wish on every one of these.|Leaps so high it forgets to come down|.75 .5 .04 .16 .06 0 .08|tumble|burst
+mycelord|Underfoot|shade|s|dread|burrow|orb|column|You were standing on it the entire time.|Sways while the ground ripples to keep up|.5 .02 .2 .02 .08 .08 .03|none|creep
+nocturnix|Midnight Session|shade|s|jolt|glide|moon|crown|The court will now rise. So will you.|Sweeps low with stars dripping off its wings|.6 .08 .06 .1 .18 .05 -.02|stalk|surge
+fatespinner|Snip|shade|m|crit|blink|thread|giant|One thread. Yours.|Steps between moments on its tiptoes|.9 .05 .03 .06 .12 .14 .02|blink|stopgo
+leviathrone|Raise The Drawbridge|tide|m|def+|stomp|brick|orbit|Every gate, every tower, every bucket of hot oil.|Advances sideways, banners first|.55 .03 .06 .02 .03 .12 .05|sidle|steady
+paladeep|Oath Of The Deep|tide|m|crit|charge|sword|line|It promised. It meant it.|Charges in long clean curves|1 .06 .16 .08 .08 .1 0|loop|burst
+cathedrelle|Rose Window|dawn|s|heal|hover|gem|spiral|You stop to look. That was the mistake.|Rises and falls like a slow organ note|.45 .32 .03 0 .05 .06 .12|none|surge
+fenmonarch|High Water|tide|m|snare|leap|reed|giant|The marsh comes with it.|Wades through solid ground|.5 .05 .12 .1 .04 .02 .09|none|creep
+rosarchon|A Thousand Thorns|bloom|m|snare|coil|petal|orbit|Counts them out loud.|Unspools in slow, perfect spirals|.55 .06 .1 .06 .2 .22 0|twirl|creep
+eternorn|Out Of Time|shade|s|spd-|spin|hand|giant|It always was going to be now.|Ticks forward one exact step at a time|1 .04 .02 .04 .3 0 .01|shiver|stopgo
+volcanursa|Wake The Mountain|ember|m|scorch|stomp|brick|giant|Do not poke the bear. Do not poke the mountain. They are the same.|Prowls on paws that leave the ground glowing|.52 .05 .1 .08 .06 .02 .04|rear|steady
+titanvil|Ten Thousandth Blow|stone|m|def-|rear|sword|column|All the others were practice.|Marches to a hammer beat nobody else can hear|.7 .08 .05 .1 .02 0 .07|none|stopgo
+pyrempress|Moth To Flame|ember|s|scorch|spin|flame|orbit|You come to it.|Drifts like the last spark off a bonfire|.55 .22 .1 .04 .22 .22 0|none|surge
+borealces|The Sky Bows|frost|s|chill|charge|veil|fan|The whole aurora, lowered like a pair of antlers.|Trots on a path of light just off the snow|.75 .14 .03 .1 .04 0 .02|rear|steady
+glaciarch|The Long Slow No|frost|m|spd-|charge|gem|crown|It does not stop. That is the entire attack.|Grinds onward, humming one deep note|.42 .01 .04 .06 0 0 .03|none|creep
+polarwyrm|Breathe Out|frost|s|chill|coil|cloud|column|And there was winter.|Rolls through the air in one unbroken breath|.5 .26 .14 .1 .1 .3 0|loop|surge
+nihilarch|Here Are Your Names|shade|m|drain|blink|sword|crown|It hands them back, one at a time, quite hard.|Is simply further along than it was|.3 .08 .03 .08 .06 .06 0|blink|burst`;
 const FX={snare:{status:{id:'snare',ch:.35}},jolt:{status:{id:'jolt',ch:.35}},scorch:{status:{id:'scorch',ch:.35}},chill:{status:{id:'chill',ch:.4}},dread:{status:{id:'dread',ch:.4}},drowse:{status:{id:'drowse',ch:.22}},'def-':{foe:{def:-1},foeCh:.6},'spd-':{foe:{spd:-1},foeCh:.7},'def+':{self:{def:1}},'spd+':{self:{spd:1}},crit:{crit:.25},drain:{drain:.35},heal:{heal:.12},none:{}};
 export const SIG={};
 for(const r of ROWS.trim().split('\n')){const[id,name,type,cat,fx,act,prop,pat,desc,gait,n,trick,pace]=r.split('|');const[f,h,rl,p,y,x,s]=n.split(' ').map(Number);

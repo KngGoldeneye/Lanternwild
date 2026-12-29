@@ -4,7 +4,7 @@ import {SPECIES} from '../data/species.js'; import {SIG} from '../data/signature
 const PI=Math.PI, cache=new Map();
 // 0 young, 1 grown, 2 final or fully grown, 3 legend
 const from={};for(const k in SPECIES)if(SPECIES[k].evolve)from[SPECIES[k].evolve[0]]=k;
-export function tier(id){const s=SPECIES[id];if(s.legend)return 3;const pre=from[id];if(!pre)return s.look.size>=1.2?2:0;return s.evolve?1:2;}
+export function tier(id){const s=SPECIES[id];if(s.legend||s.radiant)return 3;if(s.final)return 2;const pre=from[id];if(!pre)return s.look.size>=1.2?2:0;return s.evolve?1:2;}
 // each type grows its own kind of blade, always pointing along +y
 const KIT={ember:L=>[P.drop(),'#ff6a1f',{glow:true,to:'#ffe27a'},1,1],tide:L=>[P.drop(),L.accent,{to:mix(L.accent,'#ffffff',.5)},1.15,.35],bloom:L=>[P.drop(),'#2f7d3e',{to:'#b5e86a'},1.1,.4],storm:L=>[P.cone(4),'#ffc21f',{glow:true,to:'#fff7c4'},.8,.5],stone:L=>[P.cone(5),mix(L.dark,'#8d8478',.55),{to:'#e6ddcb'},1.05,1],frost:L=>[P.gem(),'#58b8ea',{to:'#f6feff'},.75,.75],shade:L=>[P.cone(6),L.dark,{to:L.accent},.85,.85],dawn:L=>[P.drop(),'#ffb84a',{glow:true,to:'#fff4c9'},.9,.35]};
 function power(root,L,m,j,T,types){ const young=!T,K=young?.62:1; if(young)T=1; // youngsters wear small versions of the same gear
@@ -184,9 +184,14 @@ const PLANS={
     if(L.whiskers)s.two(P.cap(1),accent,[.32,-.05,R*.95],[.014,.2,.014],[.4,0,1.25]); if(L.lure)s.add(P.cap(1),dark,[0,R*1.3,.14],[.014,.14,.014],[.7,0,0]).add(P.ball(),accent,[0,R*1.6,.29],.08,[0,0,0],{glow:true}); if(!L.hollow)cheeks(s,mix(accent,'#ff9a9a',.5),R*.82,-.04,R*.55); },j);
   eyes(j.head,m,j,L,{x:R*.55,y:.07,z:R*.8,r:.08,hollow:L.hollow}); j.bodyY=.2; },
 };
+// what a radiant glim wears: a wheel of its own light, a mantle, and small things that will not leave it alone
+function regal(root,L,m,j,types){ const[t1,t2]=[types[0],types[1]||types[0]],K=t=>KIT[t](L),blade=(s,t,p,h,w,r)=>{const[g,c,o,kw,kz]=K(t);s.add(g,c,p,[w*kw,h,w*kz],r,o);},pl=L.plan,at={quad:[0,.42,-.3,.7],biped:[0,.3,-.36,.72],bird:[0,.24,-.34,.62],bug:[0,.4,-.2,.66],serpent:[0,.12,-.2,.44],fish:[0,.1,-.2,.6],float:[0,.2,-.34,.66],golem:[0,.35,-.4,.78]}[pl]||[0,.3,-.3,.66],host=j.body||j.head||j.seg0;if(!host)return;
+  const s=new Sculpt(),[x,y,z,R]=at,gl=mix(L.accent,'#ffffff',.35);s.add(P.tor(.035),gl,[x,y,z],R,[0,0,0],{glow:true}).add(P.tor(.02),'#fff3c4',[x,y,z-.02],R*1.16,[0,0,0],{glow:true});for(let i=0;i<12;i++){const a=i/12*2*PI+PI/2,k=i%2?.62:1;blade(s,i%2?t2:t1,[x+Math.cos(a)*(R*1.1+k*.08),y+Math.sin(a)*(R*1.1+k*.08),z],.3*k+.06,.085,[0,0,a-PI/2]);if(i%3===0)s.add(P.gem(),'#ffffff',[x+Math.cos(a)*R,y+Math.sin(a)*R,z+.03],[.045,.075,.03],[0,0,a],{glow:true});}
+  if(pl!=='serpent')for(const q of[1,-1])for(let i=0;i<4;i++)blade(s,i%2?t2:t1,[q*(.3+i*.06),.24-i*.05+(pl==='bug'?.12:0),-.12-i*.05],.38-i*.05,.085,[-.35,0,-q*(.75+i*.28)]);s.build(m,host);
+  const o=j.orbit?null:new THREE.Group();if(o){const c=new Sculpt();for(let i=0;i<5;i++){const a=i/5*2*PI;c.add(P.gem(),i%2?gl:'#fff3c4',[Math.cos(a)*.86,Math.sin(i*2)*.13,Math.sin(a)*.86],[.055,.13,.055],[.3,a,.3],{glow:true});}c.build(m,o);o.position.y=.85;o.name='orbit';o.userData={p:o.position.clone(),r:o.rotation.clone()};root.add(o);j.orbit=o;} }
 function template(id,gilded){ const k=id+(gilded?'*':''); if(cache.has(k)) return cache.get(k);
   let L={...SPECIES[id].look}; if(gilded) ['main','accent','flower','wings','scarf'].forEach((c,i)=>{if(L[c])L[c]=gild(L[c],i);});
-  const root=new THREE.Group(), m=mats(.016), store={}; L._t=tier(id);BLUSH=false; PLANS[L.plan](root,L,m,store); power(root,L,m,store,L._t,SPECIES[id].types);
+  const root=new THREE.Group(), m=mats(.016), store={}; L._t=tier(id);BLUSH=false; PLANS[L.plan](root,L,m,store); power(root,L,m,store,Math.min(2,L._t),SPECIES[id].types);if(L.radiant)regal(root,L,m,store,SPECIES[id].types);
   const meta={names:Object.keys(store).filter(n=>store[n]?.isObject3D),fly:store.fly,serp:store.serp,bodyY:store.bodyY,plan:L.plan,size:L.size};
   store.eyes.name='eyes'; cache.set(k,{root,meta}); return cache.get(k); }
 export class Creature{

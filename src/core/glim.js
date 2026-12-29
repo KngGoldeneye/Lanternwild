@@ -1,6 +1,6 @@
 import {SPECIES} from '../data/species.js';
 import {MOVES} from '../data/moves.js';
-export const MAX_LEVEL=60, MAX_GLOW=6;
+export const MAX_LEVEL=75, MAX_GLOW=6;
 export const rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a);
 export const irnd=(a,b)=>Math.floor(rnd(a,b+1));
 export const pick=a=>a[Math.floor(Math.random()*a.length)];
