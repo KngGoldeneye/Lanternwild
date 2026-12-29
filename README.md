@@ -8,6 +8,9 @@ An original 3D creature-catching adventure for the browser. The Hush has put out
 - Travel powers for every glim: fly, surf, blink, double jump or dash
 - A house in the plaza to furnish and upgrade
 - The Lantern Arena, with ground, undersea and sky cups matched to your team
+- Ambrose Pall, the Snuffer, who puts lanterns out, and his labyrinth to escape from
+- Seven sealed places, each with its own rules: glowworms, root puzzles, bells, sinking pads, fire vents, sliding ice and mirrors
+- Badges and three-step achievements
 - Six wardens, a rival, a final boss, and more after the ending
 - Female or male hero, eight outfits, hair, skin and colour options
 - Keyboard and mouse or touch. Everything, music included, is generated in code

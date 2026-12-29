@@ -99,6 +99,7 @@ const slam=(t,g=.5,m=44,f=2400)=>{const d=drive(g*.62,f);tone(t,m,.26,.9,{to:-20
 const roar=(t,m=38,d=.7,g=.3)=>{const w=drive(g,1500,14);for(const c of[-22,0,19])tone(t,m,d,.34,{w:'sawtooth',to:-9,a:.05,c,f:1900,ft:420,dst:w});nz(t,d,.4,520,{to:170,a:.06,dst:w});};
 const metal=(t,m=76,g=.16,d=.5)=>{for(const[r,k]of[[1,1],[1.5,.8],[2.76,.6]])fm(t,m,d*k,g*k,r*1.41,3.2,{wet:.3});nz(t,.03,g*2.4,6800,{q:.6});};
 export const S={
+ ...Object.fromEntries([64,69,72,76].map((m,i)=>['bell'+i,t=>{for(const[r,g]of[[1,.2],[2.01,.1],[2.76,.07]])fm(t,m,2.2/r,g,r,2.2,{wet:.6});}])),
  ui:t=>{tone(t,84,.05,.1,{w:'triangle'});tone(t+.018,91,.05,.05);},ok:t=>{fm(t,79,.3,.13,2,.8,{wet:.25});fm(t+.065,86,.42,.13,2,.8,{wet:.3});},back:t=>{fm(t,79,.2,.1,2,.7);fm(t+.055,72,.25,.1,2,.7,{wet:.2});},open:t=>{nz(t,.22,.12,900,{to:4200});chord(t+.02,[67,74,79],.07,.045);},type:t=>tone(t,rnd(74,79),.028,.045,{w:'triangle'}),
  hit:t=>{slam(t,.5,48);nz(t+.02,.13,.4,1500,{to:260});},crit:t=>{nz(t,.07,.3,900,{to:7000,a:.05});slam(t+.05,.72,42,3400);slam(t+.13,.42,36,1800);metal(t+.05,83,.13,.8);roar(t+.07,41,.42,.2);D.crash(t+.05,.2,sfx);},weak:t=>{nz(t,.08,.28,480);tone(t,53,.08,.16,{to:-7});},
  cast:t=>{tone(t,60,.45,.12,{to:19,a:.05,wet:.4});tone(t,67,.45,.08,{to:19,a:.08,wet:.4});nz(t,.42,.12,700,{to:6000,a:.18});},throw:t=>nz(t,.24,.3,500,{to:2900,a:.07,q:1.6}),slash:t=>{nz(t,.2,.6,7200,{to:700,q:1.3,a:.01});nz(t+.03,.13,.4,3200,{to:420,q:.8});metal(t+.02,88,.11,.42);slam(t+.07,.32,50,2000);},
