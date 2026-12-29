@@ -98,11 +98,11 @@ const STUNTS=[
 ];
 const LOUD=new Set(['beam','beamstorm','zap','zapstorm','rain','quake','implode','tornado','meteor','blackhole','spikes','pillar','cage','sig','drain']);
 export async function spectacle(bs,s,m){
-  const c=bs.slots[s];if(!c)return bs.basic(s,m);await c.busy;const key=bs.uses=(bs.uses||0)+1,name=m.vfx!=='sig'&&(m.pow?routine(m,c.id,key):null);
+  const c=bs.slots[s];if(!c)return bs.basic(s,m);await c.busy;const key=bs.uses=(bs.uses||0)+1,own=s?bs.special?.(m):null,name=own?'own':m.vfx!=='sig'&&(m.pow?routine(m,c.id,key):null);
   if(!name&&!LOUD.has(m.vfx)){const a=new Act(bs,s,m);a.trail=false;const p=a.st;bs.anim(.55,u=>{if(c.ex===a.ex){a.ob.position.y=p.y+Math.sin(u*PI)*.9;a.ex.ry=TAU*ease(u);}}).then(()=>a.end());a.loosen(p,5,1.6,.5);return bs.basic(s,m);}
   const a=new Act(bs,s,m);let free;c.busy=new Promise(r=>free=r);const finish=async how=>{try{if(!a.home0)await a.back(how);}finally{a.end();c.busy=null;free();}};
   try{
-    if(name){ if(m.cost>=3){bs.splash(m);bs.dim=m.cost>=4?.6:.32;play('cast');c.play('cast');bs.light(a.A,a.T.color,60);bs.ring(a.A,a.T.color,2.6,.7);for(let i=0;i<40;i++){const w=i*.42;bs.fx.add(a.A.x+Math.cos(w)*1.6,.1+R(2),a.A.z+Math.sin(w)*1.6,0,1,0,a.T.color,.18,.6,{to:a.A.clone()});}a.loosen(a.st,8,2,.45);a.cam(a.A.clone().setY(1.2),3.2,-2.2,-.3);await bs.wait(.42);}await PLAY[name](a); }
+    if(name){ if(m.cost>=3){bs.splash(m);bs.dim=m.cost>=4?.6:.32;play('cast');c.play('cast');bs.light(a.A,a.T.color,60);bs.ring(a.A,a.T.color,2.6,.7);for(let i=0;i<40;i++){const w=i*.42;bs.fx.add(a.A.x+Math.cos(w)*1.6,.1+R(2),a.A.z+Math.sin(w)*1.6,0,1,0,a.T.color,.18,.6,{to:a.A.clone()});}a.loosen(a.st,8,2,.45);a.cam(a.A.clone().setY(1.2),3.2,-2.2,-.3);await bs.wait(.42);}await(own||PLAY[name])(a); }
     else{ const d=m.cost>=5?1:m.cost>=3?.75:.42,go=()=>STUNTS[(seed(c.id)+key)%STUNTS.length](a,d);a.loosen(a.st,6+m.cost*2,2.4,d+.5);
       if(m.vfx==='sig'){await go();a.wide();a.trail=true;a.fast=4;await a.back('none');await bs.basic(s,m);c.ex=a.ex;a.home0=true;}
       else{bs.stunt=m.cost>=3?go:null;if(!bs.stunt)await go();a.wide();const y=a.ob.position.y;let on=true;const bob=()=>bs.anim(.5,u=>{if(on&&c.ex===a.ex)a.ob.position.y=Math.max(a.st.y,a.ob.position.y)+Math.sin(u*TAU)*.004;}).then(()=>on&&bob());bob();await bs.basic(s,m);on=false;bs.stunt=null;}

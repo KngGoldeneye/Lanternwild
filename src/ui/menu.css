@@ -115,3 +115,9 @@
 @media(min-width:761px) and (max-width:1500px){.title .many .n .face,.title .many .j .face,.title .many .q .face,.title .many .q small{display:none}.title .many .n,.title .many .j,.title .many .q{padding-left:22px;padding-right:26px}.title .many .tbtn{min-height:80px}.title .many .q{white-space:nowrap}}
 @media(max-height:480px){.title .many .n small,.title .many .j small{display:none}.title .many .tbtn{min-height:66px!important}}
 @media(min-width:761px) and (max-width:1240px) and (min-height:481px){.toasts{left:auto;right:calc(166px + var(--sr));transform:none;width:min(340px,34vw)}}
+
+/* the last battle */
+.fight.cine .fcard{opacity:0;transition:opacity .2s}.fight .fcard{transition:opacity .3s}
+.phase{position:absolute;left:0;right:0;bottom:11%;z-index:6;text-align:center;pointer-events:none!important;animation:phs .9s cubic-bezier(.2,.9,.3,1) both;transition:opacity .6s,filter .6s}.phase h2{margin:0;font:400 clamp(40px,8.5vw,112px)/1 Caprasimo;color:var(--c);-webkit-text-stroke:12px #120a1e;paint-order:stroke fill;text-shadow:0 0 44px color-mix(in srgb,var(--c) 70%,transparent)}.phase p{margin:10px 0 0;color:#fff;font:700 clamp(17px,2.4vw,27px) Figtree;-webkit-text-stroke:6px #120a1e;paint-order:stroke fill}.phase.out{opacity:0;filter:blur(10px)}@keyframes phs{from{opacity:0;scale:1.35;filter:blur(14px)}}
+.phase:not(.fight.cine~*){bottom:37%}
+@media(max-width:760px){.phase:not(.fight.cine~*){bottom:46%}.phase{bottom:20%}}
