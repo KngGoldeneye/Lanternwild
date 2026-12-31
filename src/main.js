@@ -81,7 +81,7 @@ G.feat=(k,n=1)=>{if(!S)return;S.tally??={};S.tally[k]=(S.tally[k]||0)+(typeof n=
 const honours=G.honours=()=>{if(!S?.starter||mode==='title')return;S.tally??={};S.tally.coin=Math.max(S.tally.coin||0,S.coin||0);S.tally.cozy=cozy(S.home);const l=check(S);if(l.length){award(l);drawHud();}};setInterval(()=>{if((mode==='world'||mode==='under')&&!busy&&!talking())honours();},2500);
 // ---------- under the island
 const mark=(k,v)=>G.feat(k,v),coins=n=>{S.coin+=n;toast(`${n} coins`);};
-const UN=G.UN=new Under({S:()=>S,touch:mob,say,tell:l=>tell(l),fight:o=>fight(o),give:(k,n)=>give(k,n),coins,cry,mark,save:()=>G.save(),panel:()=>!!panel,changed:()=>{DO.sync(S);onward();},
+const UN=G.UN=new Under({S:()=>S,fine:()=>!!G.prefs.q,touch:mob,say,tell:l=>tell(l),fight:o=>fight(o),give:(k,n)=>give(k,n),coins,cry,mark,save:()=>G.save(),panel:()=>!!panel,changed:()=>{DO.sync(S);onward();},
   satchel:()=>{if(busy||UN.busy||panel||mode!=='under')return;play('ui');panel=openPanel([['Glims',partyTab(G)],['Satchel',bagTab(G)],['Settings',setTab(G)]],1,()=>{panel=null;UN.d.pal(S.party.find(g=>g.hp>0));});},
   join:g=>{S.dex[g.id]=2;play('caught');if(S.party.length<6){S.party.push(g);toast(`${displayName(g)} joined your team!`);}else{S.box.push(stow(S,g));toast(`${displayName(g)} went to your home.`);}},
   go:async f=>{play('door');busy=true;await wipe(()=>{hud(false);clearWild();f();const a=innerWidth/innerHeight;UN.d.cam.aspect=a;UN.d.cam.updateProjectionMatrix();mode='under';});busy=false;},
